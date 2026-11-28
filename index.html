@@ -32,16 +32,40 @@
 
 * { box-sizing:border-box; }
 
+
 body {
-
   margin:0;
-
-  background:radial-gradient(ellipse at top,#31000b 0%,#090909 65%);
-
+  background:#080507;
   color:var(--text);
-
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
 
+body::before {
+  content:"";
+  position:fixed;
+  inset:-50%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 25% 30%, #790018aa, transparent 35%),
+    radial-gradient(ellipse at 75% 65%, #420014cc, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, #18000c, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, #a0002833, transparent 35%);
+  filter:blur(55px);
+  animation:liquidFlow 16s ease-in-out infinite alternate;
+}
+
+@keyframes liquidFlow {
+  0% { transform:translate(-5%, -3%) rotate(0deg) scale(1); }
+  50% { transform:translate(4%, 5%) rotate(12deg) scale(1.12); }
+  100% { transform:translate(-3%, 7%) rotate(-10deg) scale(1.08); }
+}
+
+header, main, footer {
+  position:relative;
+  z-index:1;
 }
 
 button,input { font:inherit; }
@@ -142,7 +166,102 @@ main { max-width:1100px;margin:auto;padding:22px 15px 50px; }
 
 }
 
-.tag {
+  .hero-3d {
+  min-height:390px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at center,#70001c88,transparent 65%),
+    linear-gradient(135deg,#190008,#080507,#31000f);
+  border:1px solid #a51c3d;
+  box-shadow:0 0 35px #ff174433,inset 0 0 45px #ff174411;
+}
+
+.hero-content {
+  position:relative;
+  z-index:3;
+  width:100%;
+}
+
+.hero-3d h1 {
+  font-size:clamp(29px,7vw,55px);
+  font-weight:1000;
+  letter-spacing:-2px;
+  color:white;
+  text-shadow:
+    0 2px 0 #8b001e,
+    0 5px 0 #500012,
+    0 10px 25px #ff174488;
+  animation:titleFloat 4s ease-in-out infinite;
+}
+
+.hero-3d h1 span {
+  color:#ff3658;
+  text-shadow:0 0 25px #ff1744aa;
+}
+
+.hero-line {
+  width:100px;
+  height:3px;
+  margin:20px auto;
+  background:#ff3155;
+  box-shadow:0 0 18px #ff1744;
+}
+
+.hero-3d p {
+  font-weight:900;
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+.hero-subtitle {
+  color:#d6aab4;
+  font-size:12px;
+  margin-top:12px;
+}
+
+.hero-glow {
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:#ff003b33;
+  filter:blur(65px);
+  animation:glowPulse 5s ease-in-out infinite alternate;
+}
+
+.floating-fruit {
+  position:absolute;
+  z-index:2;
+  font-size:35px;
+  filter:drop-shadow(0 0 15px #ff234588);
+  animation:fruitFloat 5s ease-in-out infinite;
+}
+
+.fruit-one { top:12%;left:9%; }
+.fruit-two { top:15%;right:10%;animation-delay:1s; }
+.fruit-three { bottom:12%;left:15%;animation-delay:2s; }
+.fruit-four { bottom:15%;right:14%;animation-delay:3s; }
+
+@keyframes fruitFloat {
+  0%,100% { transform:translateY(0) rotate(-8deg); }
+  50% { transform:translateY(-22px) rotate(12deg); }
+}
+
+@keyframes titleFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-7px); }
+}
+
+@keyframes glowPulse {
+  from { transform:scale(.8);opacity:.5; }
+  to { transform:scale(1.3);opacity:1; }
+}
 
   color:#ff7185;
 
@@ -495,7 +614,7 @@ footer {
   font-size:12px;
 }
 
-/* 30% OFF POPUP */
+/* 10% OFF POPUP */
 
 #offerPopup {
   position:fixed;
@@ -624,15 +743,33 @@ footer {
 
 <main>
 
-  <section class="hero">
+  
+<section class="hero hero-3d">
 
-    <div class="tag">YOUR NEXT ADVENTURE STARTS HERE</div>
+  <div class="hero-glow"></div>
 
-    <h1>Blox Fruits Shop ⚔️</h1>
+  <div class="floating-fruit fruit-one">🍇</div>
+  <div class="floating-fruit fruit-two">🐉</div>
+  <div class="floating-fruit fruit-three">🍎</div>
+  <div class="floating-fruit fruit-four">✨</div>
 
-    <p>Explore the shop, choose your items, and follow the checkout instructions. Join our Discord for order assistance.</p>
+  <div class="hero-content">
 
-  </section>
+    <div class="tag">✦ THE ULTIMATE BLOX FRUITS MARKET ✦</div>
+
+    <h1>ALEX'S <span>FRUIT SHOP</span></h1>
+
+    <div class="hero-line"></div>
+
+    <p>YOUR NEXT ADVENTURE STARTS HERE</p>
+
+    <div class="hero-subtitle">
+      Premium Fruits • Gamepasses • Exclusive Skins
+    </div>
+
+  </div>
+
+</section>
 
   <div class="category-bar" aria-label="Product categories">
 
